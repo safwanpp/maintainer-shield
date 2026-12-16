@@ -3,11 +3,10 @@ import { DEFAULT_CONFIG } from './config.js';
 import type { Config, Contribution, Result, Verdict } from './types.js';
 
 export function evaluate(c: Contribution, config: Config = DEFAULT_CONFIG): Result {
-  if (c.author.isBot && config.allowlist.includes(c.author.login)) {
-    return { score: 0, verdict: 'ok', signals: [], skipped: 'allowlisted bot' };
-  }
-  if (config.allowlist.includes(c.author.login)) {
-    return { score: 0, verdict: 'ok', signals: [], skipped: 'allowlisted author' };
+  // GitHub logins are case-insensitive.
+  const login = c.author.login.toLowerCase();
+  if (config.allowlist.some((allowed) => allowed.toLowerCase() === login)) {
+    return { score: 0, verdict: 'ok', signals: [], skipped: c.author.isBot ? 'allowlisted bot' : 'allowlisted author' };
   }
   if (c.author.association && config.trusted_associations.includes(c.author.association)) {
     return { score: 0, verdict: 'ok', signals: [], skipped: `trusted (${c.author.association})` };

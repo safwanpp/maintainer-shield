@@ -1,0 +1,46 @@
+# maintainer-shield config. Copy to .shield.yml in the root of your default branch.
+# Every key is optional. The values below are the defaults.
+# A typo or wrong type stops the run with an error instead of being ignored.
+
+# Only log verdicts. Keep this on until the verdicts in the logs look right to you.
+# (Labels and comments are not implemented yet, so the Action only logs either way.)
+dry_run: true
+
+# Score needed for each verdict, from 0 to 100.
+# Lower numbers flag more people, including real newcomers.
+thresholds:
+  review: 30
+  low_effort: 60
+
+# Labels for each verdict.
+labels:
+  review: needs-human-review
+  low_effort: low-effort
+
+# Logins that are never scored. Case does not matter.
+# Bots include the suffix and need quotes: ["dependabot[bot]"]
+allowlist: []
+
+# Authors with these relationships to the repo are never scored.
+# Add CONTRIBUTOR to also skip anyone who has had a commit merged here.
+trusted_associations: [OWNER, MEMBER, COLLABORATOR]
+
+# Not implemented yet. Closing will always be opt-in.
+auto_close: false
+
+# Points per signal. 0 turns a signal off; negative numbers are trust bonuses.
+# See docs/SIGNALS.md for what each one means and when it can be wrong.
+# To change some, remove the "#" from "weights:" and from only those lines.
+#weights:
+#  empty_body: 15
+#  template_unfilled: 20
+#  boilerplate_phrases: 12
+#  hallucinated_paths: 8
+#  no_tests: 10
+#  new_account: 8
+#  huge_diff_new_contributor: 15
+#  ci_failing: 10
+#  emoji_heavy: 6
+#  no_linked_issue: 5
+#  prior_merged_prs: -20
+#  linked_issue: -10

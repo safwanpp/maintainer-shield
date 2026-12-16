@@ -39,7 +39,7 @@ Early. The scoring core and the GitHub adapter are done and tested. The Action o
 
 ## Config
 
-Copy `.shield.yml.example` to `.shield.yml`.
+Optional. Copy `.shield.yml.example` to `.shield.yml` and change what you need; anything you leave out keeps its default. Mistakes such as an unknown key or a wrong type stop the run with an error listing each one.
 
 ## Develop
 

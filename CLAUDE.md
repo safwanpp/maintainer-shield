@@ -47,7 +47,7 @@ action.yml       GitHub Action definition
 ## Roadmap (in order)
 
 - [x] 1. `npm install && npm test`; confirm the scaffold passes.
-- [ ] 2. Add `src/config.ts` tests and wire `.shield.yml.example`.
+- [x] 2. Add `src/config.ts` tests and wire `.shield.yml.example`.
 - [x] 3. GitHub adapter (`src/github.ts`): on `pull_request_target` (opened, edited, synchronize) and `issues` (opened): fetch author info (account age, prior merged PRs, author_association), changed files, repo file list (git tree API), PR template, CI status, then build a `Contribution`.
 - [ ] 4. Apply the verdict: add labels (`needs-human-review`, `low-effort`), post/update ONE comment (find by hidden marker, never spam), honour `dry_run`.
 - [ ] 5. More signals needing the API: `issue_ref_invalid` (Fixes #N where N is missing or already closed), `burst_author` (same user opened many PRs across repos in 24h), `duplicate_of_open_pr`.
