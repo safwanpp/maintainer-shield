@@ -1,0 +1,37 @@
+# Run by hand from the default branch: Actions > Release > Run workflow.
+# Publishes tag vX.Y.Z with the built Action in it, and moves the major tag (v1) to it.
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release, like 1.0.0'
+        required: true
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Check the branch
+        if: github.ref_name != github.event.repository.default_branch
+        run: echo "::error::Releases must run from the default branch." && exit 1
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run build
+      - name: Tag the built Action
+        run: |
+          git config user.name "$GITHUB_ACTOR"
+          git config user.email "$GITHUB_ACTOR_ID+$GITHUB_ACTOR@users.noreply.github.com"
+          ./scripts/release.sh "$VERSION"
+      - name: Create the GitHub release
+        run: gh release create "v$VERSION" --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

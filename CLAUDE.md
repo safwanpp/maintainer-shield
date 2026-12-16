@@ -24,8 +24,12 @@ TypeScript (strict), Node 20+, ESM, Vitest, `yaml`. GitHub integration via `@act
 ```
 npm install
 npm test
-npm run build
+npm run build      # tsc, then bundles dist/action.js and dist/licenses.txt
 ```
+
+CI (`.github/workflows/ci.yml`) runs these on Node 20 and 24, then runs the built Action through `action.yml`.
+
+**Releasing:** run the Release workflow by hand from `master` with a version like `1.0.0`. It tags a commit that includes `dist/`, moves the major tag (`v1`) and creates the GitHub release. `dist/` is gitignored and never committed to `master`.
 
 ## Layout
 
@@ -43,7 +47,17 @@ src/index.ts     public API
 tests/           vitest
 docs/SIGNALS.md  every signal, its weight, and its false-positive risks
 action.yml       GitHub Action definition
+scripts/         bundle.mjs builds dist/action.js; release.sh tags a commit that includes it
 ```
+
+## Rules the adapter relies on
+
+- **Unknown stays unknown.** A failed, truncated or incomplete fetch leaves its field `undefined`, so no signal fires on missing data. If a PR's changed files are unknown, `repoFiles` is dropped too, or files the PR adds would look hallucinated.
+- **CI that is pending, cancelled or awaiting approval is `null`, not failing.** The Action's own check is ignored.
+- **Never check out or run PR code.** `pull_request_target` has write access. Config, templates and the file list come from the base branch through the API.
+- **People outrank the bot.** It only removes labels and edits comments it made itself, and stops flagging once someone else removes one of its labels.
+- **Bad config stops the run** with one error listing every problem. `.shield.yml.example` must match the defaults; tests check this.
+- Write access counts as `COLLABORATOR`, because GitHub can report private org members as `CONTRIBUTOR` or `NONE`.
 
 ## Roadmap (in order)
 
@@ -56,10 +70,14 @@ action.yml       GitHub Action definition
 - [ ] 7. Replay harness: `npm run replay -- owner/repo --since 30d` scores historical PRs and prints a table so maintainers can tune thresholds before going live.
 - [ ] 8. Docs: install in 2 minutes, tuning guide, "why we don't detect AI" explainer.
 - [ ] 9. Publish as a GitHub Action (`uses: <you>/maintainer-shield@v1`) and add CI.
+  - Done: CI, release workflow, install docs, all tested in a private trial repo.
+  - Left: test a fork PR from a second account, release `1.0.0`, then remove the "not released yet" notes from README.
 - [ ] 10. Optional: bring-your-own-key LLM second opinion for borderline scores.
 
 ## Conventions
 
 - Conventional commits. Every new signal ships with: a unit test (fires + doesn't fire), an entry in `docs/SIGNALS.md` including its false-positive risks.
 - Signal weights live in code as constants and are overridable via config.
-- Never log or store contribution text beyond the run.
+- Adapter tests use the real Octokit client over a fake `fetch`, not a mocked client.
+- Never log or store contribution text beyond the run. API warnings carry only the field name and HTTP status.
+- No AI attribution in commits, PRs or files: no co-author trailers, no "generated with" lines.

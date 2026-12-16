@@ -24,6 +24,38 @@ score 72/100 -> low_effort
   ...
 ```
 
+## Install
+
+> Not released yet: this will work once `v1` is tagged.
+
+Add `.github/workflows/shield.yml` to your default branch:
+
+```yaml
+name: maintainer-shield
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize]
+  issues:
+    types: [opened]
+permissions:
+  contents: read
+  checks: read
+  statuses: read
+  issues: write
+  pull-requests: write
+concurrency:
+  group: shield-${{ github.event.pull_request.number || github.event.issue.number }}
+jobs:
+  shield:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: safwanpp/maintainer-shield@v1
+```
+
+It starts in dry-run mode: open the workflow run's log to see each verdict. When you agree with them, add a `.shield.yml` containing `dry_run: false`.
+
+**Security:** `pull_request_target` runs with write access, even for PRs from forks. That is safe here because the Action only reads PR data through the API. Do not add a step to this workflow that checks out or runs the PR's code.
+
 ## What it does to your repo
 
 With `dry_run: true` (the default) it only logs, including the exact comment it would post. With `dry_run: false`:
@@ -44,7 +76,7 @@ With `dry_run: true` (the default) it only logs, including the exact comment it 
 
 ## Status
 
-Early. Scoring, labels and comments work, but the Action is not published yet, so it cannot be installed with `uses:` for now. See `CLAUDE.md` for the roadmap and `docs/SIGNALS.md` for every signal and its false-positive risk.
+Early. Scoring, labels and comments work, but there is no release yet. See `CLAUDE.md` for the roadmap and `docs/SIGNALS.md` for every signal and its false-positive risk.
 
 ## Config
 
@@ -55,7 +87,10 @@ Optional. Copy `.shield.yml.example` to `.shield.yml` and change what you need; 
 ```
 npm install
 npm test
+npm run build
 ```
+
+To release, run the **Release** workflow from the Actions tab with a version such as `1.0.0`. It tags a commit that includes the built `dist/` and moves the major tag (`v1`) to it. `dist/` is never committed to `master`.
 
 ## License
 
