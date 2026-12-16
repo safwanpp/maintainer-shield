@@ -1,0 +1,53 @@
+# maintainer-shield
+
+**Transparent triage for low-effort pull requests and issues.** A GitHub Action that helps maintainers drown less in AI-generated and drive-by noise, without punishing real contributors.
+
+## How it works
+
+For every new PR or issue, maintainer-shield scores *completeness and effort* using simple, explainable signals:
+
+- Template left untouched, empty description
+- Mentions files that don't exist in your repo
+- Large code change with no tests, failing CI
+- Brand-new account + huge diff
+- Generic boilerplate phrasing (one weak signal among many)
+
+Then it applies a label and, optionally, a polite comment telling the contributor exactly what would help. **It never auto-closes by default**, and it **never claims to detect AI**; it measures effort.
+
+```
+score 72/100 -> low_effort
+  +15  empty_body: Description is empty or almost empty.
+  +15  huge_diff_new_contributor: Large change (910 lines) from a first-time contributor.
+  +10  no_tests: 900 lines of code added with no test changes.
+  +10  ci_failing: CI is failing.
+  +8   new_account: Author account is 2 day(s) old.
+  ...
+```
+
+## Principles
+
+1. Effort, not authorship.
+2. False positives are worse than false negatives. Label and ask, never silently reject.
+3. Every flag is explainable and every weight is configurable.
+4. Zero API keys needed. Deterministic core.
+5. Maintainers, trusted contributors and allowlisted bots are never scored.
+6. Dry-run by default.
+
+## Status
+
+Early. The scoring core and the GitHub adapter are done and tested. The Action only logs verdicts so far; labels and comments are next. See `CLAUDE.md` for the roadmap and `docs/SIGNALS.md` for every signal and its false-positive risk.
+
+## Config
+
+Copy `.shield.yml.example` to `.shield.yml`.
+
+## Develop
+
+```
+npm install
+npm test
+```
+
+## License
+
+MIT

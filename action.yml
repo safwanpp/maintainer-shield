@@ -1,0 +1,22 @@
+# Read-only for now: logs the verdict. Labels and comments are roadmap step 4 (see CLAUDE.md).
+# Events: pull_request_target (opened, edited, synchronize) and issues (opened).
+# Permissions needed: contents, pull-requests, issues, checks and statuses, all read.
+# Never check out the PR's code in the same workflow: pull_request_target has access to secrets.
+name: 'maintainer-shield'
+description: 'Transparent triage for low-effort pull requests and issues.'
+author: 'SETITUP'
+inputs:
+  github-token:
+    description: 'Token used to read PR data and apply labels/comments'
+    required: true
+    default: ${{ github.token }}
+  config-path:
+    description: 'Path to the config file'
+    required: false
+    default: '.shield.yml'
+runs:
+  using: 'node20'
+  main: 'dist/action.js'
+branding:
+  icon: 'shield'
+  color: 'blue'
