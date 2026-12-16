@@ -15,7 +15,7 @@ inputs:
     required: false
     default: '.shield.yml'
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'dist/action.js'
 branding:
   icon: 'shield'
