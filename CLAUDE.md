@@ -37,6 +37,7 @@ src/comment.ts   builds the polite maintainer-facing / contributor-facing commen
 src/config.ts    loads .shield.yml with defaults
 src/parse.ts     pure helpers for raw GitHub data (templates, issue refs, CI)
 src/github.ts    event + API reads -> Contribution (read-only, Octokit injected)
+src/apply.ts     verdict -> labels and the single comment (only writes when dry_run is off)
 src/action.ts    Action entry point, bundled to dist/action.js
 src/index.ts     public API
 tests/           vitest
@@ -49,7 +50,7 @@ action.yml       GitHub Action definition
 - [x] 1. `npm install && npm test`; confirm the scaffold passes.
 - [x] 2. Add `src/config.ts` tests and wire `.shield.yml.example`.
 - [x] 3. GitHub adapter (`src/github.ts`): on `pull_request_target` (opened, edited, synchronize) and `issues` (opened): fetch author info (account age, prior merged PRs, author_association), changed files, repo file list (git tree API), PR template, CI status, then build a `Contribution`.
-- [ ] 4. Apply the verdict: add labels (`needs-human-review`, `low-effort`), post/update ONE comment (find by hidden marker, never spam), honour `dry_run`.
+- [x] 4. Apply the verdict: add labels (`needs-human-review`, `low-effort`), post/update ONE comment (find by hidden marker, never spam), honour `dry_run`.
 - [ ] 5. More signals needing the API: `issue_ref_invalid` (Fixes #N where N is missing or already closed), `burst_author` (same user opened many PRs across repos in 24h), `duplicate_of_open_pr`.
 - [ ] 6. Issue-specific signals: no repro steps, no version info, template unfilled, mentions APIs/flags that don't exist in the repo.
 - [ ] 7. Replay harness: `npm run replay -- owner/repo --since 30d` scores historical PRs and prints a table so maintainers can tune thresholds before going live.

@@ -26,3 +26,8 @@ export function buildMaintainerSummary(r: Result): string {
   const lines = r.signals.map((s) => `  ${s.points >= 0 ? '+' : ''}${s.points}  ${s.id}: ${s.detail}`);
   return [`score ${r.score}/100 -> ${r.verdict}`, ...lines].join('\n');
 }
+
+/** Replaces an earlier request once nothing is left to ask for. */
+export function buildResolvedComment(): string {
+  return [COMMENT_MARKER, 'Thanks for the update! This automated check has nothing more to ask for. A maintainer will take a look.'].join('\n');
+}

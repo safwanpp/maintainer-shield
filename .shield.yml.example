@@ -3,7 +3,7 @@
 # A typo or wrong type stops the run with an error instead of being ignored.
 
 # Only log verdicts. Keep this on until the verdicts in the logs look right to you.
-# (Labels and comments are not implemented yet, so the Action only logs either way.)
+# Set to false to add labels and one comment, which is updated in place.
 dry_run: true
 
 # Score needed for each verdict, from 0 to 100.

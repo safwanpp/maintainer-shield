@@ -24,6 +24,15 @@ score 72/100 -> low_effort
   ...
 ```
 
+## What it does to your repo
+
+With `dry_run: true` (the default) it only logs, including the exact comment it would post. With `dry_run: false`:
+
+- It adds the label for the verdict, and removes it again once the contribution improves.
+- It keeps one comment, updated in place. When nothing is left to ask for, the comment becomes a short thank-you.
+- **People outrank the bot.** It never removes a label someone else added or edits someone else's comment. If you remove one of its labels, it stops flagging that contribution.
+- It never closes anything.
+
 ## Principles
 
 1. Effort, not authorship.
@@ -35,7 +44,7 @@ score 72/100 -> low_effort
 
 ## Status
 
-Early. The scoring core and the GitHub adapter are done and tested. The Action only logs verdicts so far; labels and comments are next. See `CLAUDE.md` for the roadmap and `docs/SIGNALS.md` for every signal and its false-positive risk.
+Early. Scoring, labels and comments work, but the Action is not published yet, so it cannot be installed with `uses:` for now. See `CLAUDE.md` for the roadmap and `docs/SIGNALS.md` for every signal and its false-positive risk.
 
 ## Config
 

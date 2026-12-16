@@ -37,13 +37,14 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const toLf = (text: string) => text.replace(/\r\n/g, '\n');
 const statusOf = (e: unknown) => (e as { status?: number } | null)?.status;
 
-/** Returns null for events and actions we do not handle. */
+/** Returns null for events and actions we do not handle, and for closed items. */
 export function parseEvent(name: string, payload: any): ShieldEvent | null {
   const isPr = name === 'pull_request_target' && PR_ACTIONS.has(payload.action);
   const isIssue = name === 'issues' && ISSUE_ACTIONS.has(payload.action);
   if (!isPr && !isIssue) return null;
 
   const item = isPr ? payload.pull_request : payload.issue;
+  if (item.state === 'closed') return null; // merged or closed PRs can still be edited
   const common = {
     owner: payload.repository.owner.login,
     repo: payload.repository.name,

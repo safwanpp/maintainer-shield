@@ -112,6 +112,10 @@ describe('parseEvent', () => {
     expect(parseEvent('pull_request_target', { ...prPayload(), action: 'closed' })).toBeNull();
     expect(parseEvent('issues', { ...issuePayload(), action: 'edited' })).toBeNull();
   });
+  it('ignores edits to a PR that is already merged or closed', () => {
+    const payload = { ...prPayload({ state: 'closed' }), action: 'edited' };
+    expect(parseEvent('pull_request_target', payload)).toBeNull();
+  });
   it('survives a null body and a deleted author', () => {
     const e = prEvent({ body: null, user: null });
     expect(e.body).toBe('');

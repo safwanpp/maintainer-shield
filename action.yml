@@ -1,6 +1,8 @@
-# Read-only for now: logs the verdict. Labels and comments are roadmap step 4 (see CLAUDE.md).
+# Logs the verdict. With dry_run: false in .shield.yml it also labels and comments.
 # Events: pull_request_target (opened, edited, synchronize) and issues (opened).
-# Permissions needed: contents, pull-requests, issues, checks and statuses, all read.
+# Permissions needed: contents, checks and statuses: read; issues and pull-requests: write
+# (read is enough while dry_run is on).
+# Add a concurrency group per PR/issue number so two runs cannot both post a comment.
 # Never check out the PR's code in the same workflow: pull_request_target has access to secrets.
 name: 'maintainer-shield'
 description: 'Transparent triage for low-effort pull requests and issues.'
